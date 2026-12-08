@@ -38,6 +38,9 @@ export function buscarTarefaPorId(id: number){
 
 export function criarTarefa(dados: CriarTarefaInput){
     const tarefaNova = {id: proxId, titulo: dados.titulo, feito: false}
+    if(tarefas.find((t) => t.titulo.toLocaleLowerCase === dados.titulo.toLocaleLowerCase )){
+        throw new AppError("já existe uma tarefa com esse nome", 409)
+    }
     proxId++
     tarefas.push(tarefaNova)
     return tarefaNova
