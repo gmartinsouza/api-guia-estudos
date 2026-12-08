@@ -14,7 +14,7 @@ let proxId = tarefas.length + 1
 function BuscarTarefaOuFalhar(id: number){
     const tarefa = tarefas.find((t) => t.id === Number(id))
     if(!tarefa){
-        throw new AppError("Tarefa não encontrada")
+        throw new AppError("Tarefa não encontrada", 404)
     }
     return tarefa
 }
@@ -38,7 +38,7 @@ export function buscarTarefaPorId(id: number){
 
 export function criarTarefa(dados: CriarTarefaInput){
     const tarefaNova = {id: proxId, titulo: dados.titulo, feito: false}
-    if(tarefas.find((t) => t.titulo.toLocaleLowerCase === dados.titulo.toLocaleLowerCase )){
+    if(tarefas.find((t) => t.titulo.toLowerCase() === dados.titulo.toLowerCase() )){
         throw new AppError("já existe uma tarefa com esse nome", 409)
     }
     proxId++
@@ -64,7 +64,7 @@ export function apagarTarefa(id: number){
     const tarefa = BuscarTarefaOuFalhar(id)
 
     const posicao = tarefas.indexOf(tarefa)
-    tarefas.splice(1, posicao)
+    tarefas.splice(posicao, 1)
 }
 
 export function concluirTarefa(id: number){
