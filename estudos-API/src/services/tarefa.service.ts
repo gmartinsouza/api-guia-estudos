@@ -48,6 +48,9 @@ export function criarTarefa(dados: CriarTarefaInput){
 
 export function editarTarefa(id: number, dados: EditarTarefaInput){
     const tarefa = BuscarTarefaOuFalhar(id)
+    if(tarefas.find((t) => t.id !== id && t.titulo.toLowerCase() === dados.titulo?.toLowerCase() )){
+        throw new AppError("já existe uma tarefa com esse nome", 409)
+    }
     
     if(dados.titulo !== undefined){
         tarefa.titulo = dados.titulo
