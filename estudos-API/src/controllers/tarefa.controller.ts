@@ -26,7 +26,6 @@ export async function buscarPorId(request: FastifyRequest) {
 //     const tarefa = tarefaService.criarTarefa(dados)
 //     return reply.status(201).send(tarefa)
 // }
-
 export async function criar(request: FastifyRequest, reply: FastifyReply){
     const dados = criarTarefaSchema.parse(request.body)
     const tarefaNova = await tarefaService.criarTarefa(request.user.id, dados)

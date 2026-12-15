@@ -18,3 +18,22 @@ export async function tarefaRoutes(app: FastifyInstance) {
     app.post('/:id/reabrir', tarefaController.reabrir)
 
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

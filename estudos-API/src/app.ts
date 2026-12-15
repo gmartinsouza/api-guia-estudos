@@ -8,6 +8,7 @@ import {authRoutes} from "./routes/auth.routes"
 
 export function buildApp(){
     const app = Fastify({logger: true})
+    // const app = Fastify({logger: process.env.NODE_ENV !== "test"})
 
     if(!process.env.JWT_SECRET){
         throw new Error("jwt secret não foi declarado no .env.JWT_SECRET")

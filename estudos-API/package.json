@@ -8,7 +8,9 @@
     "dev": "bun --watch src/server.ts",
     "db:migrate": "prisma migrate dev",
     "db:generate": "prisma generate",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "test": "bun test",
+    "db:test:migrate": "bun --env-file=.env.test run prisma migrate deploy"
   },
   "devDependencies": {
     "@types/bun": "latest",
