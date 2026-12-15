@@ -21,3 +21,5 @@ export function errorHandler(error: FastifyError, request: FastifyRequest, reply
     request.log.error(error)
     return reply.status(500).send({mensagem: "erro interno do server"})
 }
+
+// PRECISO ENTENDER MELHOR O QUE ESSA PASTA É E COMO ELA FUNCIONA

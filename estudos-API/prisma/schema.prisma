@@ -1,26 +1,37 @@
 // serve para escrever o código typescript do prisma dentro de src/genereted/prisma
+
 generator client {
-    provider = "prisma-client"
-    output = "../src/generated/prisma"
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
 
-} 
-
-// tipo de banco -> que no caso é um postgres
 datasource db {
-    provider = "postgresql"
+  provider = "postgresql"
 }
 
+model Usuario {
+  id        Int      @id @default(autoincrement())
+  nome      String
+  email     String   @unique
+  senhaHash String
+  criadoEm  DateTime @default(now())
 
-// base da tabela para se transformar em um código SQL
+  tarefas Tarefa[]
+
+  @@map("usuarios")
+}
+
 model Tarefa {
-    id Int @id @default(autoincrement())
-    titulo String 
-    feito Boolean @default(false)
-    criadoEm DateTime @default(now())
+  id        Int      @id @default(autoincrement())
+  titulo    String
+  feito     Boolean  @default(false)
+  criadoEm  DateTime @default(now())
 
-    @@map("tarefas")
+  usuarioId Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@map("tarefas")
 }
-
 
 /*
 comandos para instalar o prisma na maquina 
