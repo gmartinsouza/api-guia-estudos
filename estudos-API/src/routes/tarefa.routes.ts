@@ -1,7 +1,12 @@
 import type {FastifyInstance} from 'fastify'
 import * as tarefaController from "../controllers/tarefa.controller"
+import { autenticar } from '../middleware/autenticar'
 
 export async function tarefaRoutes(app: FastifyInstance) {
+    app.addHook('onRequest', autenticar)
+    // funciona antes do controller 
+    // roda automaticamente em todas as rotas do tarefasRoutes
+
     app.get('/', tarefaController.listar)
     app.get('/count', tarefaController.contar)
     app.get('/feitas', tarefaController.listarFeitas)

@@ -29,12 +29,12 @@ export async function registrar(dados: RegistrarInput){
 export async function login(dados: LoginInput){
     const usuarioLogin = await prisma.usuario.findUnique({where: {email: dados.email}})
     if(!usuarioLogin){
-        throw new AppError("email ou senha incorretos",401)
+        throw new AppError("Email ou senha incorretos",401)
     }
 
     const senhaCerta = await bcrypt.compare(dados.senha, usuarioLogin.senhaHash)
     if(!senhaCerta){
-        throw new AppError("Email ou senha incorreto",401)
+        throw new AppError("Email ou senha incorretos",401)
     }
 
     return {id: usuarioLogin.id, nome: usuarioLogin.nome, email: usuarioLogin.email}
