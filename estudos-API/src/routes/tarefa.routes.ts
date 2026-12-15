@@ -4,7 +4,7 @@ import * as tarefaController from "../controllers/tarefa.controller"
 export async function tarefaRoutes(app: FastifyInstance) {
     app.get('/', tarefaController.listar)
     app.get('/count', tarefaController.contar)
-    app.get('/feitas', tarefaController.concluir)
+    app.get('/feitas', tarefaController.listarFeitas)
     app.get('/:id', tarefaController.buscarPorId)
     app.post('/', tarefaController.criar)
     app.put('/:id', tarefaController.editar)

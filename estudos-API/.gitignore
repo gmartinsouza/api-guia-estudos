@@ -1,6 +1,14 @@
 # dependencies (bun install)
 node_modules
 
+.agents
+.claude
+.windsurf
+skills-lock.json
+
+# código gerado pelo prisma (bun run db:generate)
+src/generated
+
 # output
 out
 dist

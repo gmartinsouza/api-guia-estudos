@@ -25,17 +25,23 @@ export function buscarPorId(request: FastifyRequest) {
     return tarefaService.buscarTarefaPorId(id)
 }
 
-export function criar(request: FastifyRequest, reply: FastifyReply) {
+// export function criar(request: FastifyRequest, reply: FastifyReply) {
+//     const dados = criarTarefaSchema.parse(request.body)
+//     const tarefa = tarefaService.criarTarefa(dados)
+//     return reply.status(201).send(tarefa)
+// }
+
+export function criar(request: FastifyRequest, reply: FastifyReply){
     const dados = criarTarefaSchema.parse(request.body)
-    const tarefa = tarefaService.criarTarefa(dados)
-    return reply.status(201).send(tarefa)
+    const tarefaNova = tarefaService.criarTarefa(dados)
+    return reply.status(201).send(tarefaNova)
 }
 
-export function editar(request: FastifyRequest) {
-    const { id } = idParamsSchema.parse(request.params)
+export function editar(request: FastifyRequest){
+    const {id} = idParamsSchema.parse(request.params)
     const dados = editarTarefaSchema.parse(request.body)
-    return tarefaService.editarTarefa(id, dados)
-}
+    return tarefaService.editarTarefa(id,dados)
+    }
 
 export function apagar(request: FastifyRequest, reply: FastifyReply) {
     const { id } = idParamsSchema.parse(request.params)

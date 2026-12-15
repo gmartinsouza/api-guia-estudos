@@ -1,0 +1,34 @@
+// serve para escrever o código typescript do prisma dentro de src/genereted/prisma
+generator client {
+    provider = "prisma-client"
+    output = "../src/generated/prisma"
+
+} 
+
+// tipo de banco -> que no caso é um postgres
+datasource db {
+    provider = "postgresql"
+}
+
+
+// base da tabela para se transformar em um código SQL
+model Tarefa {
+    id Int @id @default(autoincrement())
+    titulo String 
+    feito Boolean @default(false)
+    criadoEm DateTime @default(now())
+
+    @@map("tarefas")
+}
+
+
+/*
+comandos para instalar o prisma na maquina 
+bun add @prisma/client@7.10.1 @prisma/adapter-pg@7.10.1
+Client: código que o app vai utilizar para se comunicar com o banco 
+Adapter-pg: conexao entre o prisma e o Postgres 
+-d : só para o desenvolcimento(não sei o que isso significa)
+7.0.1 -> o maluco do bun instala uma versao ainda em teste 
+
+
+*/
