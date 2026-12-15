@@ -1,5 +1,16 @@
 import {z} from 'zod'
 
+export const registrarSchema = z.object({
+    nome: z.string({error: "o nome é obrigatório"}).trim().min(1, "o nome é obrigatório"),
+    email: z.email({error: "o email é inválido"}).trim().toLowerCase(),
+    senha: z.string({error: "a senha é obrigatória"}).min(6, "a senha precisa ter ao menos 6 caracteres homi")
+})
+
+export const loginSchema = z.object({
+    email: z.email({error: "email invalido"}).trim().toLowerCase(),
+    senha: z.string({error: "a senha é inválida"}).min(1, "a senha é obrigatória rapaz")
+})
+
 export const criarTarefaSchema = z.object({
     titulo: z.string({error: "o titulo e obrigatorio"}).trim().min(1, "o titulo e obrigatorio")
 })
@@ -25,5 +36,8 @@ export const editarTarefaSchema = z.object({
 export type CriarTarefaInput = z.infer<typeof criarTarefaSchema>
 export type IdParamsInput = z.infer<typeof idParamsSchema>
 export type EditarTarefaInput = z.infer<typeof editarTarefaSchema>
+export type RegistrarInput = z.infer<typeof registrarSchema>
+export type LoginInput = z.infer<typeof loginSchema>
+
 // z.infer -> criar um tipo typeScript a partir desse molde
 // é o mesmo que escrever na mão:  type CriarTarefaInput = { titulo: string }
