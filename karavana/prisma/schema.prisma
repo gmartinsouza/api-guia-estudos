@@ -59,9 +59,31 @@ model Veiculo {
 
 
 
+  abastecimentos Abastecimento[]
+  // o outro lado da relação: um veículo tem vários abastecimentos
+
   @@unique([usuarioId, placa])
 
   @@map("veiculos")
-  // forma de interagir com essa tabela utilizando o prisma 
+  // forma de interagir com essa tabela utilizando o prisma
   // prisma.veiculos.findMany({where: {id}})
+}
+
+model Abastecimento {
+  id         String   @id @default(uuid())
+
+  veiculoId  String
+  veiculo    Veiculo  @relation(fields: [veiculoId], references: [id], onDelete: Cascade)
+  // mesma ideia do Veiculo -> Usuario: apagar o carro apaga os abastecimentos dele
+
+  data       DateTime @db.Date          // só o dia, sem hora
+  litros     Decimal  @db.Decimal(7, 3) // 7 dígitos no total, 3 depois da vírgula
+  precoLitro Decimal  @db.Decimal(6, 3)
+  valorTotal Decimal  @db.Decimal(10, 2) // calculado pelo servidor: litros x precoLitro
+  km         Int
+  posto      String?                    // o ? deixa o campo opcional (NULL no banco)
+
+  criadoEm   DateTime @default(now())
+
+  @@map("abastecimentos")
 }

@@ -3,6 +3,7 @@ import jwt from "@fastify/jwt"
 import { errorHandler } from "./middleware/errorHandler";
 import { authRoutes } from "./routes/auth.routes";
 import { veiculoRoutes } from "./routes/veiculo.routes";
+import { abastecimentoRoutes } from "./routes/abastecimento.routes";
 
 export function buildApp(){
     const app = Fastify({logger: process.env.NODE_ENV !== "test"})
@@ -17,6 +18,7 @@ export function buildApp(){
 
     app.register(authRoutes, {prefix: "/auth"})
     app.register(veiculoRoutes, { prefix: "/veiculos" })
+    app.register(abastecimentoRoutes, { prefix: "/veiculos/:veiculoId/abastecimentos" })
     
 
     return app
