@@ -7,6 +7,8 @@ if(!process.env.DATABASE_URL?.includes("teste")){
 
 export async function limparBanco() {
     await prisma.abastecimento.deleteMany()
+    await prisma.manutencao.deleteMany()
+    await prisma.revisao.deleteMany()
     await prisma.veiculo.deleteMany()
     await prisma.usuario.deleteMany()
 }

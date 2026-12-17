@@ -7,6 +7,12 @@ datasource db {
   provider = "postgresql"
 }
 
+// tipo de manutenção: troca de peça (pneu, bateria...) ou serviço (alinhamento, mão de obra...)
+enum TipoManutencao {
+  PECA
+  SERVICO
+}
+
 //lista fechada de valores, mesma coisa de um sgbd normal
 enum Combustivel{
   GASOLINA
@@ -60,7 +66,9 @@ model Veiculo {
 
 
   abastecimentos Abastecimento[]
-  // o outro lado da relação: um veículo tem vários abastecimentos
+  manutencoes    Manutencao[]
+  revisoes       Revisao[]
+  // o outro lado das relações: um veículo tem vários abastecimentos, manutenções e revisões
 
   @@unique([usuarioId, placa])
 
@@ -86,4 +94,38 @@ model Abastecimento {
   criadoEm   DateTime @default(now())
 
   @@map("abastecimentos")
+}
+
+model Manutencao {
+  id        String         @id @default(uuid())
+
+  veiculoId String
+  veiculo   Veiculo        @relation(fields: [veiculoId], references: [id], onDelete: Cascade)
+
+  tipo      TipoManutencao
+  descricao String
+  data      DateTime       @db.Date
+  km        Int
+  valor     Decimal        @db.Decimal(10, 2)
+  oficina   String?
+
+  criadoEm  DateTime       @default(now())
+
+  @@map("manutencoes")
+}
+
+model Revisao {
+  id          String   @id @default(uuid())
+
+  veiculoId   String
+  veiculo     Veiculo  @relation(fields: [veiculoId], references: [id], onDelete: Cascade)
+
+  nome        String
+  intervaloKm Int
+  ultimaKm    Int
+
+  criadoEm     DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  @@map("revisoes")
 }

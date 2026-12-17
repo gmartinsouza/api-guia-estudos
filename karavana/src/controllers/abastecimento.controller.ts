@@ -1,6 +1,7 @@
 import type { FastifyReply, FastifyRequest } from 'fastify'
 import * as abastecimentoService from '../services/abastecimento.service'
-import { abastecimentoParamsSchema, criarAbastecimentoSchema, veiculoIdParamsSchema } from '../schemas/abastecimento.schema'
+import { abastecimentoParamsSchema, criarAbastecimentoSchema } from '../schemas/abastecimento.schema'
+import { veiculoIdParamsSchema } from '../schemas/comum.schema'
 
 export async function listar(request: FastifyRequest) {
     const { veiculoId } = veiculoIdParamsSchema.parse(request.params)

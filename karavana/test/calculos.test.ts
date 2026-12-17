@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { arredondar, calcularValorTotal } from '../src/utils/calculos'
+import { arredondar, calcularStatusRevisao, calcularValorTotal } from '../src/utils/calculos'
 
 describe('arredondar', () => {
     test('arredonda para 2 casas', () => {
@@ -27,5 +27,33 @@ describe('calcularValorTotal', () => {
 
     test('funciona com números redondos', () => {
         expect(calcularValorTotal(10, 6)).toBe(60)
+    })
+})
+
+describe('calcularStatusRevisao', () => {
+    const trocaDeOleo = { intervaloKm: 10_000, ultimaKm: 30_000 }
+
+    test('EM_DIA quando falta bastante', () => {
+        expect(calcularStatusRevisao(trocaDeOleo, 35_000)).toEqual({
+            proximaKm: 40_000,
+            faltamKm: 5_000,
+            status: 'EM_DIA',
+        })
+    })
+
+    test('PROXIMA quando faltam 1000 km ou menos', () => {
+        expect(calcularStatusRevisao(trocaDeOleo, 39_000).status).toBe('PROXIMA')
+        expect(calcularStatusRevisao(trocaDeOleo, 40_000).status).toBe('PROXIMA')
+    })
+
+    test('ainda EM_DIA com 1001 km faltando', () => {
+        expect(calcularStatusRevisao(trocaDeOleo, 38_999).status).toBe('EM_DIA')
+    })
+
+    test('ATRASADA quando já passou do km', () => {
+        const resultado = calcularStatusRevisao(trocaDeOleo, 41_000)
+
+        expect(resultado.status).toBe('ATRASADA')
+        expect(resultado.faltamKm).toBe(-1_000)
     })
 })
