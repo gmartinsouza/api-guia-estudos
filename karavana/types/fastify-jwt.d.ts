@@ -10,3 +10,5 @@ declare module '@fastify/jwt' {
 }
 
 // 0 .d é pq é um arquivo só de declaração 
+// agora o crachá carrega o uuid
+// token de exoemplo : {"id":"71bf62d0-1d93-48f3-8df1-52eeda038267","iat":1797366205,"exp":1797452605}
