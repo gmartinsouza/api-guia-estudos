@@ -1,0 +1,20 @@
+import Fastify from "fastify";
+import jwt from "@fastify/jwt"
+import { errorHandler } from "./middleware/errorHandler";
+import { authRoutes } from "./routes/auth.routes";
+
+export function buildApp(){
+    const app = Fastify({logger: process.env.NODE_ENV !== "test"})
+
+    if(!process.env.JWT_SECRET){
+        throw new Error("a jwt secret não está definida no .env")
+    }
+
+    app.register(jwt, {secret: process.env.JWT_SECRET})
+
+    app.setErrorHandler(errorHandler)
+
+    app.register(authRoutes, {prefix: "/auth"})
+
+    return app
+}
